@@ -206,5 +206,28 @@
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- Record the classes the test JVM loads as a JVM-neutral class list
+           (stock JDK, -XX:DumpLoadedClassList). The lists of all artifacts are
+           unioned and dumped into one archive by ../../create-classlist-tree.sh. -->
+      <id>classlist-merge</id>
+      <properties>
+        <classlist.name>cache.classlist</classlist.name>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <argLine>-XX:DumpLoadedClassList=${project.basedir}/${classlist.name}</argLine>
+              <testFailureIgnore>true</testFailureIgnore>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
 
